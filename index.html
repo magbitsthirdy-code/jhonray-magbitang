@@ -2,50 +2,124 @@
 <html>
 <head>
 <title>JHONRAY MAGBITANG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
-    margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(to bottom, #009B48 #FCD116 #CE1126);
+    background: #000;
     font-family: Arial, sans-serif;
     overflow: hidden;
+    padding: 20px;
+  }
+
+  /* Gumagalaw na background */
+  body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #ff00d4 0%, transparent 30%),
+                radial-gradient(circle, #00e5ff 0%, transparent 30%),
+                radial-gradient(circle, #7b00ff 0%, transparent 30%);
+    animation: move 10s linear infinite;
+    opacity: 0.5;
+  }
+  @keyframes move {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(-20%, -20%) rotate(360deg); }
+  }
+
+  .card {
+    position: relative;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 50px 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(255,0,212,0.4);
+  }
+
+  .badge {
+    display: inline-block;
+    background: #00e5ff;
+    color: #000;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
   }
 
   h1 {
-    font-size: 80px;
+    font-size: 52px;
     font-weight: 900;
-    letter-spacing: 5px;
-    margin: 0;
-    background: linear-gradient(to right, #ff00d4, #ff4fc3, #00e5ff);
+    line-height: 1;
+    background: linear-gradient(90deg, #ff00d4, #ffcc00, #00e5ff, #ff00d4);
+    background-size: 300% 100%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 15px #ff00d4) drop-shadow(0 0 25px #00e5ff);
+    animation: shine 3s linear infinite;
+  }
+  @keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
   }
 
-  p {
-    color:  white;
-    letter-spacing: 8px;
+  .subtitle {
+    color: #fff;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin: 18px 0 5px;
+  }
+
+  .desc {
+    color: #ccc;
     font-size: 14px;
-    margin-top: 20px;
+    line-height: 1.6;
+    margin: 15px 0 25px;
   }
 
-  .line {
-    width: 120px;
-    height: 3px;
-    background: white;
-    margin-top: -10px;
+  .btn {
+    display: block;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 10px 0;
+    transition: 0.3s;
   }
+  .btn-pink { background: linear-gradient(to right, #ff00d4, #ff4f7b); }
+  .btn-blue { background: linear-gradient(to right, #00e5ff, #0066ff); }
+  .btn-purple { background: linear-gradient(to right, #7b00ff, #ff00d4); }
+  .btn:hover { transform: scale(1.03); opacity: 0.9; }
+
+  .footer { color: #888; font-size: 11px; margin-top: 20px; }
 </style>
 </head>
 <body>
 
-  <h1>JHONRAY MAGBITANG</h1>
-  <div class="line"></div>
-  <p>DREAM &nbsp;•&nbsp; CREATE &nbsp;•&nbsp; INNOVATE</p>
+  <div class="card">
+    <div class="badge">✦ WELCOME TO MY PAGE ✦</div>
+    <h1>JHONRAY<br>MAGBITANG</h1>
+    <p class="subtitle">DREAM • CREATE • INNOVATE</p>
+    <p class="desc">Hi! Ako sI JHONRAY. Mahilig ako mag-create ng mga astig na bagay. Follow mo ako sa socials ko!</p>
+
+    <a class="btn btn-pink" href="https://facebook.com" target="_blank">📘 Facebook</a>
+    <a class="btn btn-blue" href="https://tiktok.com" target="_blank">🎵 TikTok</a>
+    <a class="btn btn-purple" href="https://instagram.com" target="_blank">📸 Instagram</a>
+
+    <p class="footer">© 2026 Louie Corcuera</p>
+  </div>
 
 </body>
 </html>
